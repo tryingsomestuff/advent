@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Mountains+of+Christmas:wght@700&display=swap');
+
+/* ---------- Thème « Doux » (par défaut) ---------- */
+:root {
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --bg: #f7f8f5;
+  --page-bg: radial-gradient(ellipse at 82% 4%, rgba(227, 236, 226, .55), transparent 34rem), #f7f8f5;
+  --surface: #fff;
+  --surface-2: #f6f8f4;
+  --surface-glass: rgba(255, 255, 255, .82);
+  --border: #e7ebe5;
+  --text: #2d4035;
+  --text-2: #526259;
+  --muted: #8f9a92;
+  --faint: #b3bcb4;
+  --primary: #416d53;
+  --primary-hover: #315a42;
+  --primary-light: #74917c;
+  --primary-soft: #ebf3ea;
+  --primary-glow: #416d5330;
+  --on-primary: #fff;
+  --accent: #a8794e;
+  --accent-soft: #f7f0e7;
+  --gold: #d5a659;
+  --danger: #b0624f;
+  --danger-soft: #fbeee9;
+  --shadow: rgba(37, 57, 44, .03);
+  --shadow-strong: #23332d20;
+}
+
+/* ---------- Thème « Noël » ---------- */
+:root[data-theme='noel'] {
+  --font-display: 'Mountains of Christmas', 'Playfair Display', serif;
+  --bg: #fbf5ec;
+  --page-bg:
+    radial-gradient(circle at 12% 0%, rgba(179, 38, 45, .10), transparent 26rem),
+    radial-gradient(circle at 90% 10%, rgba(31, 107, 58, .10), transparent 28rem),
+    #fbf5ec;
+  --surface: #fffdf9;
+  --surface-2: #fbf1e6;
+  --surface-glass: rgba(255, 253, 249, .88);
+  --border: #efdcc8;
+  --text: #43201e;
+  --text-2: #5e3b35;
+  --muted: #977a6e;
+  --faint: #c9b2a5;
+  --primary: #b3262d;
+  --primary-hover: #8f1d23;
+  --primary-light: #df9496;
+  --primary-soft: #fbe6e1;
+  --primary-glow: #b3262d40;
+  --on-primary: #fff;
+  --accent: #1f6b3a;
+  --accent-soft: #e3f1e5;
+  --gold: #d9a520;
+  --danger: #c2410c;
+  --danger-soft: #fdebe1;
+  --shadow: rgba(110, 30, 20, .05);
+  --shadow-strong: #43201e30;
+}
+
+/* ---------- Thème « Terminal » ---------- */
+:root[data-theme='console'] {
+  --font-body: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'JetBrains Mono', ui-monospace, monospace;
+  --bg: #0b0f14;
+  --page-bg:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% -10%, rgba(61, 220, 132, .08), transparent 40rem),
+    #0b0f14;
+  --surface: #0f161f;
+  --surface-2: #131c27;
+  --surface-glass: rgba(15, 22, 31, .9);
+  --border: #1f2c3a;
+  --text: #dbe6f0;
+  --text-2: #a9b8c6;
+  --muted: #6c7f92;
+  --faint: #3f5062;
+  --primary: #3ddc84;
+  --primary-hover: #2fbf70;
+  --primary-light: #2a8a57;
+  --primary-soft: #10291c;
+  --primary-glow: #3ddc8440;
+  --on-primary: #04140b;
+  --accent: #f5a524;
+  --accent-soft: #2a2110;
+  --gold: #f5c542;
+  --danger: #ff6b5e;
+  --danger-soft: #2b1414;
+  --shadow: transparent;
+  --shadow-strong: #00000080;
+  color-scheme: dark;
+}
+
+:root {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 360px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    var(--page-bg);
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+::selection { color: var(--on-primary); background: var(--primary); }

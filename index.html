@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="description" content="25 jours, 25 énigmes : un calendrier de l'Avent pour faire travailler ses méninges." />
+    <script>
+      // Applique le thème avant le premier rendu pour éviter un flash.
+      document.documentElement.dataset.theme = localStorage.getItem('avent-theme') || 'noel'
+    </script>
+    <title>L'Avent des énigmes — 25 jours, 25 énigmes</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
