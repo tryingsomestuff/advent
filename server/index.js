@@ -13,6 +13,7 @@ const PORT = Number(process.env.PORT ?? 3001)
 // Préfixe d'URL sous lequel le site est publié (ex. « /advent/ » derrière un reverse proxy).
 const BASE_PATH = `/${(process.env.BASE_PATH ?? '/').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/')
 const PHASES = ['Facile', 'Modéré', 'Difficile']
+const BONUS_PHASE = 'Expert'
 const WRONG_ANSWER_COOLDOWN_MS = 5_000
 
 // ---------- Énigmes ----------
@@ -25,7 +26,7 @@ function loadChallenges() {
     const day = Number(match[1])
     const markdown = readFileSync(join(CHALLENGES_DIR, file), 'utf8')
     const title = markdown.match(/^# Jour \d+ — (.+)$/m)?.[1]?.trim() ?? `Jour ${day}`
-    const blocks = markdown.split(/^## (Facile|Modéré|Difficile)\s*$/m)
+    const blocks = markdown.split(/^## (Facile|Modéré|Difficile|Expert)\s*$/m)
     const phases = []
     for (let i = 1; i < blocks.length; i += 2) {
       const body = blocks[i + 1] ?? ''
@@ -37,8 +38,9 @@ function loadChallenges() {
         answer: BigInt(answer),
       })
     }
-    if (phases.map((p) => p.title).join() !== PHASES.join()) {
-      throw new Error(`${file} : il faut exactement les sections ${PHASES.join(', ')} dans cet ordre`)
+    const titles = phases.map((p) => p.title).join()
+    if (titles !== PHASES.join() && titles !== [...PHASES, BONUS_PHASE].join()) {
+      throw new Error(`${file} : il faut les sections ${PHASES.join(', ')} dans cet ordre, puis éventuellement ${BONUS_PHASE}`)
     }
     challenges.set(day, { day, title, phases })
   }
@@ -132,7 +134,7 @@ router.get('/api/days', (_req, res) => {
   const days = []
   for (let day = 1; day <= current; day++) {
     const challenge = challenges.get(day)
-    if (challenge) days.push({ day, title: challenge.title })
+    if (challenge) days.push({ day, title: challenge.title, phaseCount: challenge.phases.length })
   }
   res.json({ openDay: current, days })
 })
@@ -144,10 +146,11 @@ router.get('/api/days/:day', auth(false), (req, res) => {
 
   // Une étape n'est révélée qu'une fois la précédente résolue.
   const solvedCount = req.player?.solved[day]?.length ?? 0
-  const visible = challenge.phases.slice(0, Math.min(solvedCount + 1, 3))
+  const visible = challenge.phases.slice(0, solvedCount + 1)
   res.json({
     day,
     title: challenge.title,
+    phaseTitles: challenge.phases.map((p) => p.title),
     phases: visible.map(({ title, prompt }) => ({ title, prompt })),
   })
 })
@@ -164,7 +167,7 @@ router.post('/api/days/:day/answer', auth(true), (req, res) => {
 
   const solved = (req.player.solved[day] ??= [])
   const phase = solved.length
-  if (phase >= 3) return res.status(409).json({ error: 'Énigme déjà terminée.' })
+  if (phase >= challenge.phases.length) return res.status(409).json({ error: 'Énigme déjà terminée.' })
 
   const cooldownKey = `${req.playerId}:${day}`
   const waitMs = (lastWrongAnswer.get(cooldownKey) ?? 0) + WRONG_ANSWER_COOLDOWN_MS - Date.now()

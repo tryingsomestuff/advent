@@ -9,5 +9,5 @@ Le 1er décembre, un lutin reçoit **1** bonbon, le 2 décembre **2**, le 3 déc
 <!-- answer: 1023 -->
 
 ## Difficile
-La population de lutins augmente de **5 %** par an. Au bout de combien d'années aura-t-elle, pour la première fois, **au moins triplé** ?
+Un village compte **100 lutins**. Leur population augmente de **5 %** chaque année : chaque année, multiplie donc la population de l'année précédente par **1,05**. Après combien d'années aura-t-elle pour la première fois **au moins triplé** ? Tu peux calculer année après année.
 <!-- answer: 23 -->

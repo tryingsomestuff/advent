@@ -4,11 +4,12 @@ export type Profile = {
   stars: number
 }
 
-export type DayInfo = { day: number; title: string }
+export type DayInfo = { day: number; title: string; phaseCount: number }
 
 export type Challenge = {
   day: number
   title: string
+  phaseTitles: string[]
   phases: { title: string; prompt: string }[]
 }
 

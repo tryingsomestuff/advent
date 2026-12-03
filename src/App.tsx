@@ -35,8 +35,6 @@ function readTheme(): ThemeId {
   const stored = localStorage.getItem(THEME_STORAGE)
   return themes.some((t) => t.id === stored) ? (stored as ThemeId) : 'noel'
 }
-const phases = ['Facile', 'Modéré', 'Difficile']
-
 type Feedback = { type: 'correct' | 'incorrect' | 'error'; message: string } | null
 
 function App() {
@@ -106,8 +104,9 @@ function App() {
     api.day(selectedDay, key).then(setChallenge).catch(() => setChallenge(null))
   }, [selectedDay, key, solvedCount])
 
-  const activePhase = Math.min(solvedCount, 2)
-  const isComplete = solvedCount === 3
+  const phases = challenge?.phaseTitles ?? ['Facile', 'Modéré', 'Difficile']
+  const activePhase = Math.min(solvedCount, phases.length - 1)
+  const isComplete = solvedCount === phases.length
   const totalStars = profile?.stars ?? 0
   const rank = profile ? leaderboard.findIndex((row) => row.nickname === profile.nickname) + 1 : 0
   const todayTitle = days.find((d) => d.day === openDay)?.title
@@ -244,11 +243,12 @@ function App() {
             {Array.from({ length: 25 }, (_, index) => {
               const day = index + 1
               const daySolved = profile?.solved[day] ?? []
+              const phaseCount = days.find((d) => d.day === day)?.phaseCount ?? 3
               const isLocked = day > openDay
               const isSelected = selectedDay === day
               return (
                 <button
-                  className={`day-tile${isSelected ? ' selected' : ''}${isLocked ? ' locked' : ''}${daySolved.length === 3 ? ' completed' : ''}`}
+                  className={`day-tile${isSelected ? ' selected' : ''}${isLocked ? ' locked' : ''}${daySolved.length === phaseCount ? ' completed' : ''}`}
                   key={day}
                   onClick={() => selectDay(day)}
                   disabled={isLocked}
@@ -256,7 +256,7 @@ function App() {
                   aria-pressed={isSelected}
                 >
                   {isLocked ? <LockKeyhole size={15} /> : <span className="day-number">{day.toString().padStart(2, '0')}</span>}
-                  {!isLocked && <span className="tile-stars">{[0, 1, 2].map((star) => <Star key={star} size={8} fill={daySolved.includes(star) ? 'currentColor' : 'none'} />)}</span>}
+                  {!isLocked && <span className="tile-stars">{Array.from({ length: phaseCount }, (_, star) => <Star key={star} size={8} fill={daySolved.includes(star) ? 'currentColor' : 'none'} />)}</span>}
                 </button>
               )
             })}
@@ -281,7 +281,7 @@ function App() {
                   {isComplete && <span className="solved-badge"><Check size={12} /> TERMINÉE</span>}
                 </div>
                 <h2>{challenge.title}</h2>
-                <div className="phase-track" aria-label={`Étape ${activePhase + 1} sur 3`}>
+                <div className="phase-track" style={{ gridTemplateColumns: `repeat(${phases.length}, 1fr)` }} aria-label={`Étape ${activePhase + 1} sur ${phases.length}`}>
                   {phases.map((phase, index) => {
                     const state = solvedPhases.includes(index) ? 'done' : index === activePhase && !isComplete ? 'active' : ''
                     return (
@@ -294,8 +294,8 @@ function App() {
                 </div>
                 {isComplete ? (
                   <div className="complete-message">
-                    <div className="complete-stars"><Star fill="currentColor" /><Star fill="currentColor" /><Star fill="currentColor" /></div>
-                    <h3>Trois étoiles, bravo !</h3>
+                    <div className="complete-stars">{phases.map((phase) => <Star key={phase} fill="currentColor" />)}</div>
+                    <h3>{phases.length === 4 ? 'Quatre' : 'Trois'} étoiles, bravo !</h3>
                     <p>Tu as percé tous les secrets de cette énigme.</p>
                   </div>
                 ) : (

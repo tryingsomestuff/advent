@@ -7,13 +7,11 @@ Quel résultat obtient-on en partant de **47** ?
 <!-- answer: 291 -->
 
 ## Modéré
-Dans une plaque carrée de carton de **30 cm** de côté, on découpe un carré de côté **x** à chaque coin, puis on replie pour former une boîte sans couvercle.
+Dans une plaque carrée de carton de **24 cm** de côté, on découpe un carré à chaque coin, puis on replie pour former une boîte sans couvercle. Les côtés des carrés découpés doivent mesurer un **nombre entier de centimètres**.
 
-Quel est le **volume maximal** (en cm³) de la boîte ?
-<!-- answer: 2000 -->
+Quelle est la plus grande contenance possible (en cm³) ? *(Tu peux tester les découpes de 1 à 11 cm.)*
+<!-- answer: 1024 -->
 
 ## Difficile
-Calcule la limite :
-
-`lim (n → +∞)  n · ( √(n² + 40) − n )`
-<!-- answer: 20 -->
+Une guirlande est disposée en rangées : **1** étoile à la première rangée, **3** à la deuxième, **5** à la troisième, et ainsi de suite, en ajoutant **2 étoiles** à chaque rangée. Combien y a-t-il d'étoiles dans les **20 premières rangées** ? *(Astuce : compare le total aux carrés 1, 4, 9, 16, ...)*
+<!-- answer: 400 -->

@@ -7,11 +7,15 @@ Combien y a-t-il de cadeaux ?
 <!-- answer: 120 -->
 
 ## Modéré
-La joie du village au fil de la matinée est modélisée par `f(x) = x³ − 6x² + 9x + 15`. Quelle est la valeur de son **minimum local** ?
-<!-- answer: 15 -->
+Deux nombres entiers ont une somme de **31** et une différence de **7**. Quel est leur produit ?
+<!-- answer: 228 -->
 
 ## Difficile
-La suite des étoiles de Noël est définie par `u₀ = 2` et `uₙ₊₁ = 3uₙ − 2`.
+Je suis un nombre de **trois chiffres**. La somme de mes chiffres vaut **12**. Mon chiffre des dizaines est le double de mon chiffre des centaines. Si on lit mes chiffres à l'envers, on obtient un nombre supérieur de **396** au nombre de départ. Quel est mon nombre ?
+<!-- answer: 246 -->
 
-Calcule **u₁₀**. *(Astuce : montre par récurrence une formule explicite.)*
-<!-- answer: 59050 -->
+## Expert
+Le dernier cadeau cache un nombre géant : le produit de **tous les entiers de 1 à 105**, c'est-à-dire `1 × 2 × 3 × … × 104 × 105`.
+
+Par combien de **zéros** ce nombre se termine-t-il ? *(Astuce : un zéro final vient d'un facteur 10 = 2 × 5.)*
+<!-- answer: 25 -->
